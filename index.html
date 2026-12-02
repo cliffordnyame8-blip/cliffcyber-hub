@@ -40,10 +40,10 @@ select{width:100%;margin-top:6px;padding:4px;border:1px solid var(--bd);border-r
 .wk{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-bottom:12px}
 </style></head><body>
 <header>
-<div class="bar"><div class="logo">Cliff<b>Cyber</b> Hub</div><button class="btn" id="add">+ Add PDF</button></div>
+<div class="bar"><div class="logo">Cliff<b>Cyber</b> Hub</div><label class="btn" for="f">+ Add PDF</label></div>
 <div class="tabs"><button class="tab on" data-v="lib">Library</button><button class="tab" data-v="tt">Timetable</button></div>
 </header>
-<input type="file" id="f" accept="application/pdf,.pdf" multiple hidden>
+<input type="file" id="f" accept="application/pdf,.pdf" multiple style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none">
 <main>
 <section id="lib">
 <input type="search" id="q" placeholder="Search library…">
@@ -60,7 +60,7 @@ const CATS={"Computer Science":/program|python|java|c\+\+|algorithm|software|com
 "Languages & General":/french|english|communication|grammar|gen ?1|essay|writing/i};
 const CL=[...Object.keys(CATS),"Other"],COL=["#e8590c","#d6336c","#7048e8","#1c7ed6","#0b7285","#2b8a3e","#c92a2a","#5f3dc4"];
 const detect=s=>CL.find(c=>CATS[c]&&CATS[c].test(s))||"Other";
-let mem=[],dbp=new Promise(r=>{try{const o=indexedDB.open("cch",1);o.onupgradeneeded=()=>o.result.createObjectStore("b",{keyPath:"id"});o.onsuccess=()=>r(o.result);o.onerror=()=>r(null)}catch(e){r(null)}});
+let mem=[],dbp=new Promise(r=>{try{const o=indexedDB.open("cch",1);o.onupgradeneeded=()=>o.result.createObjectStore("b",{keyPath:"id"});o.onsuccess=()=>r(o.result);o.onerror=o.onblocked=()=>r(null);setTimeout(()=>r(null),2000)}catch(e){r(null)}});
 async function tx(m,fn){const d=await dbp;if(!d)return null;return new Promise(r=>{try{const s=d.transaction("b",m).objectStore("b"),q=fn(s);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})}
 const put=b=>{mem=mem.filter(x=>x.id!==b.id).concat(b);return tx("readwrite",s=>s.put(b))};
 const del=id=>{mem=mem.filter(x=>x.id!==id);return tx("readwrite",s=>s.delete(id))};
@@ -81,12 +81,10 @@ function render(){
 $("chips").onclick=e=>{const c=e.target.closest("[data-c]");if(c){cat=c.dataset.c;render()}};
 $("q").oninput=e=>{term=e.target.value.toLowerCase();render()};
 $("grid").onclick=e=>{const o=e.target.closest("[data-o]"),d=e.target.closest("[data-d]");
- if(o){const b=mem.find(x=>x.id===o.dataset.o);if(b)window.open(URL.createObjectURL(b.blob),"_blank")}
- if(d&&confirm("Remove this PDF?")){del(d.dataset.d).then(render)}};
+ if(o){const b=mem.find(x=>x.id===o.dataset.o);if(b){const u=URL.createObjectURL(b.blob);if(!window.open(u,"_blank")){const a=document.createElement("a");a.href=u;a.download=b.title+".pdf";a.click()}}}
+ if(d){if(d.dataset.s){del(d.dataset.d).then(render)}else{d.dataset.s=1;d.textContent="Tap again to remove"}}};
 $("grid").onchange=e=>{const m=e.target.dataset.m;if(m){const b=mem.find(x=>x.id===m);b.cat=e.target.value;put(b).then(render)}};
-$("add").onclick=()=>$("f").click();
-$("f").onchange=async e=>{for(const f of e.target.files){const title=clean(f.name);
- await put({id:Date.now()+Math.random().toString(36).slice(2),title,cat:detect(title),size:f.size,added:Date.now(),blob:f})}
+$("f").onchange=e=>{[...e.target.files].forEach(f=>{const title=clean(f.name);put({id:Date.now()+Math.random().toString(36).slice(2),title,cat:detect(title),size:f.size,added:Date.now(),blob:f})});
  e.target.value="";cat="All";render()};
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));$("lib").hidden=t.dataset.v!=="lib";$("tt").hidden=t.dataset.v!=="tt"});
 
@@ -104,5 +102,5 @@ function tt(){
  `<div class="wk m">Wk1 19–23 Oct · Wk2 26–30 Oct · Wk3 2–6 Nov · Wk4 9–13 Nov · 16–22 Nov Mid-semester exams · Wk5 23–27 Nov · Wk6 30 Nov–4 Dec · Wk7 7–11 Dec · Wk8 14–18 Dec · 21 Dec–3 Jan Christmas break · Wk9 4–8 Jan · Wk10 11–15 Jan 2027</div>`;
 }
 tt();
-(async()=>{const r=await tx("readonly",s=>s.getAll());if(r)mem=r;render()})();
+render();tx("readonly",s=>s.getAll()).then(r=>{if(r&&r.length){const ids=new Set(mem.map(x=>x.id));mem=mem.concat(r.filter(x=>!ids.has(x.id)));render()}});
 </script></body></html>
