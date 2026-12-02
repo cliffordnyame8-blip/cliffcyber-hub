@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CliffCyber Hub</title>
+<style>
+:root{--bg:#f7f7f9;--sf:#fff;--tx:#1d1d22;--mu:#6b6b76;--bd:#e4e4ea;--ac:#16a34a;--acx:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141417;--sf:#1e1e23;--tx:#f0f0f3;--mu:#9a9aa6;--bd:#2d2d35}}
+:root[data-theme="dark"]{--bg:#141417;--sf:#1e1e23;--tx:#f0f0f3;--mu:#9a9aa6;--bd:#2d2d35}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--sf);border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px}
+.logo{font-weight:800;font-size:17px;flex:1}.logo b{color:var(--ac)}
+.tabs{display:flex;gap:4px;padding:0 10px}
+.tab{padding:10px 14px;border:0;background:none;color:var(--mu);font:600 15px inherit;border-bottom:3px solid transparent;cursor:pointer}
+.tab.on{color:var(--tx);border-color:var(--ac)}
+.btn{background:var(--ac);color:var(--acx);border:0;border-radius:8px;padding:9px 14px;font:600 14px inherit;cursor:pointer}
+main{padding:14px;max-width:1100px;margin:0 auto}
+input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx);font:inherit}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+.chip{white-space:nowrap;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:20px;padding:6px 12px;font:13px inherit;cursor:pointer}
+.chip.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}.chip span{opacity:.65}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(4,1fr)}}@media(min-width:900px){.grid{grid-template-columns:repeat(6,1fr)}}
+.cv{aspect-ratio:3/4;border-radius:6px;padding:12px 10px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;box-shadow:0 2px 8px #0003;cursor:pointer;overflow:hidden}
+.cv small{font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.cv h3{margin:0;font-size:17px;line-height:1.1;word-break:break-word}
+.t{margin:8px 0 2px;font-weight:600;font-size:14px}.m{color:var(--mu);font-size:12px}
+select{width:100%;margin-top:6px;padding:4px;border:1px solid var(--bd);border-radius:6px;background:var(--sf);color:var(--tx);font-size:12px}
+.x{background:none;border:0;color:var(--mu);font-size:12px;cursor:pointer;padding:4px 0}
+.drop{border:2px dashed var(--bd);border-radius:10px;padding:14px;text-align:center;color:var(--mu);margin-bottom:6px}
+.empty{padding:40px 10px;text-align:center;color:var(--mu)}
+.day{background:var(--sf);border:1px solid var(--bd);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.day.today{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.day h4{margin:0;padding:10px 14px;font-size:14px;display:flex;justify-content:space-between;border-bottom:1px solid var(--bd)}
+.cl{padding:10px 14px;border-left:4px solid var(--ac);margin:10px 14px}
+.cl b{display:block}.cl .m{margin-top:2px}
+.tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;background:var(--ac);color:var(--acx);margin-top:4px}
+.free{padding:12px 14px;color:var(--mu)}
+.wk{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+</style></head><body>
+<header>
+<div class="bar"><div class="logo">Cliff<b>Cyber</b> Hub</div><button class="btn" id="add">+ Add PDF</button></div>
+<div class="tabs"><button class="tab on" data-v="lib">Library</button><button class="tab" data-v="tt">Timetable</button></div>
+</header>
+<input type="file" id="f" accept="application/pdf,.pdf" multiple hidden>
+<main>
+<section id="lib">
+<input type="search" id="q" placeholder="Search library…">
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+</section>
+<section id="tt" hidden></section>
+</main>
+<script>
+const CATS={"Computer Science":/program|python|java|c\+\+|algorithm|software|computer|cssd|code|coding|data ?struct|web|database|html/i,
+"Cyber Security":/secur|cyber|hack|crypto|network|forensic|malware|pentest|firewall|threat|kali/i,
+"Mathematics":/math|algebra|calculus|discrete|statist|geometry|matrix/i,
+"Physics & Electronics":/physic|electron|circuit|cspc|gtge|voltage|semicond/i,
+"Languages & General":/french|english|communication|grammar|gen ?1|essay|writing/i};
+const CL=[...Object.keys(CATS),"Other"],COL=["#e8590c","#d6336c","#7048e8","#1c7ed6","#0b7285","#2b8a3e","#c92a2a","#5f3dc4"];
+const detect=s=>CL.find(c=>CATS[c]&&CATS[c].test(s))||"Other";
+let mem=[],dbp=new Promise(r=>{try{const o=indexedDB.open("cch",1);o.onupgradeneeded=()=>o.result.createObjectStore("b",{keyPath:"id"});o.onsuccess=()=>r(o.result);o.onerror=()=>r(null)}catch(e){r(null)}});
+async function tx(m,fn){const d=await dbp;if(!d)return null;return new Promise(r=>{try{const s=d.transaction("b",m).objectStore("b"),q=fn(s);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})}
+const put=b=>{mem=mem.filter(x=>x.id!==b.id).concat(b);return tx("readwrite",s=>s.put(b))};
+const del=id=>{mem=mem.filter(x=>x.id!==id);return tx("readwrite",s=>s.delete(id))};
+let cat="All",term="";
+const $=id=>document.getElementById(id);
+const clean=n=>n.replace(/\.pdf$/i,"").replace(/[_\-]+/g," ").replace(/\s+/g," ").trim();
+const hash=s=>[...s].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(){
+ const cnt={All:mem.length};CL.forEach(c=>cnt[c]=mem.filter(b=>b.cat===c).length);
+ $("chips").innerHTML=["All",...CL].map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${c}">${c} <span>${cnt[c]}</span></button>`).join("");
+ const L=mem.filter(b=>(cat==="All"||b.cat===cat)&&b.title.toLowerCase().includes(term)).sort((a,b)=>b.added-a.added);
+ $("grid").innerHTML=L.length?L.map(b=>`<div><div class="cv" data-o="${b.id}" style="background:${COL[Math.abs(hash(b.title))%COL.length]}"><small>${esc(b.cat)}</small><h3>${esc(b.title.slice(0,60))}</h3><small>PDF</small></div>
+ <div class="t">${esc(b.title.slice(0,50))}</div><div class="m">${(b.size/1048576).toFixed(1)} MB · ${new Date(b.added).getFullYear()}</div>
+ <select data-m="${b.id}">${CL.map(c=>`<option ${c===b.cat?"selected":""}>${c}</option>`).join("")}</select><button class="x" data-d="${b.id}">Remove</button></div>`).join(""):
+ `<div class="empty" style="grid-column:1/-1"><div class="drop">Tap “+ Add PDF” to upload.<br>Each file is filed automatically by its title.</div></div>`;
+}
+$("chips").onclick=e=>{const c=e.target.closest("[data-c]");if(c){cat=c.dataset.c;render()}};
+$("q").oninput=e=>{term=e.target.value.toLowerCase();render()};
+$("grid").onclick=e=>{const o=e.target.closest("[data-o]"),d=e.target.closest("[data-d]");
+ if(o){const b=mem.find(x=>x.id===o.dataset.o);if(b)window.open(URL.createObjectURL(b.blob),"_blank")}
+ if(d&&confirm("Remove this PDF?")){del(d.dataset.d).then(render)}};
+$("grid").onchange=e=>{const m=e.target.dataset.m;if(m){const b=mem.find(x=>x.id===m);b.cat=e.target.value;put(b).then(render)}};
+$("add").onclick=()=>$("f").click();
+$("f").onchange=async e=>{for(const f of e.target.files){const title=clean(f.name);
+ await put({id:Date.now()+Math.random().toString(36).slice(2),title,cat:detect(title),size:f.size,added:Date.now(),blob:f})}
+ e.target.value="";cat="All";render()};
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));$("lib").hidden=t.dataset.v!=="lib";$("tt").hidden=t.dataset.v!=="tt"});
+
+/* Timetable: GCTU First Semester 2026/2027, Group C */
+const TT=[["Monday",1,[["9–11 AM","CSSD 111 Introduction to Computer Systems","Grp C – D2A (wks 2,6,10 D4A; wks 4,8 D3A) · Dr Rabik Mohammed"],["3–5 PM","CSPC 132 Physics in Computer Science","Grp C – D3A · Dr. Mark Nketia"]]],
+["Tuesday",2,[["9–11 AM","CSSD 101 Programming & Problem-Solving","Grp C – D1 · Wonder Kwaku Susuassey · with Software Eng. L100"],["11 AM–1 PM","MATH 105 Linear Algebra","Grp C – D2B (wks 1,3,5,9 D2A; wks 4,8 D3A) · Mr. Samuel Wolanyo Dzakwasi"],["3–5 PM","GEN Basic French I","Grp C – D3A · Mr. Nicholas Adorsu",[3,7]]]],
+["Wednesday",3,[]],["Thursday",4,[]],
+["Friday",5,[["7–9 AM","GTGE 121 Introduction to Electronics","Dr. Samuel Afoakwa · C15 · TBA",[1,3,5,7,9]],["11 AM–1 PM","MATH 103 Discrete Mathematics","Grp C – D3A (wks 2,4,6,8,10 D4A) · Dr. Sallah Emmanuel Kwadwo"],["1–3 PM","GEN Communication Skills I","Grp C – D4A · Mr. Isaac Darko Danquah",[3,7]]]]];
+const WK=[[1,"2026-10-19"],[2,"2026-10-26"],[3,"2026-11-02"],[4,"2026-11-09"],["Mid-sem exams","2026-11-16"],[5,"2026-11-23"],[6,"2026-11-30"],[7,"2026-12-07"],[8,"2026-12-14"],["Christmas break","2026-12-21"],[9,"2027-01-04"],[10,"2027-01-11"]];
+function tt(){
+ const now=new Date(),w=[...WK].reverse().find(x=>new Date(x[1]+"T00:00")<=now),n=typeof w?.[0]==="number"?w[0]:null,dow=now.getDay();
+ $("tt").innerHTML=`<div class="wk"><b>${w?(n?"Teaching week "+n:w[0]):"Semester not started"}</b><div class="m">GCTU · BSc Computer Science (Cyber Security) · Level 100 · Group C · Morning · 2026/27 Sem 1 (tentative)</div></div>`+
+ TT.map(([d,i,L])=>`<div class="day ${i===dow?"today":""}"><h4><span>${d}</span><span class="m">${i===dow?"Today":""}</span></h4>`+
+ (L.length?L.map(([t,c,x,cw])=>`<div class="cl"><b>${c}</b><div class="m">${t} · ${x}</div>${cw&&n?`<span class="tag">${cw.includes(n)?"Campus":"Online"} this week</span>`:cw?`<span class="m">Campus wks ${cw.join(",")} / otherwise online</span>`:""}</div>`).join(""):`<div class="free">No lectures</div>`)+`</div>`).join("")+
+ `<div class="wk m">Wk1 19–23 Oct · Wk2 26–30 Oct · Wk3 2–6 Nov · Wk4 9–13 Nov · 16–22 Nov Mid-semester exams · Wk5 23–27 Nov · Wk6 30 Nov–4 Dec · Wk7 7–11 Dec · Wk8 14–18 Dec · 21 Dec–3 Jan Christmas break · Wk9 4–8 Jan · Wk10 11–15 Jan 2027</div>`;
+}
+tt();
+(async()=>{const r=await tx("readonly",s=>s.getAll());if(r)mem=r;render()})();
+</script></body></html>
