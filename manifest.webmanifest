@@ -1,7 +1,8 @@
 {
+  "id": "./",
   "name": "CliffCyber Hub",
   "short_name": "CliffCyber",
-  "description": "Your personal digital space for links, learning resources and projects.",
+  "description": "Your personal space for cybersecurity links, learning resources and projects.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,22 +11,16 @@
   "theme_color": "#09111f",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }

@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09111f">
+<meta name="description" content="CliffCyber Hub — your personal space for cybersecurity links, learning resources and projects.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>CliffCyber Hub</title>
 <style>
 :root{color-scheme:dark;--bg:#09111f;--panel:#111d30;--line:#293a53;--muted:#aab8cc;--mint:#72e5d1;--white:#f5f8fc}
@@ -55,6 +62,23 @@ footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);f
 </form>
 </section>
 
+
+<section class="panel" id="notifications">
+<h2>🔔 Notifications & study reminders</h2>
+<p class="notice">Enable notifications on this device, test them, and set a daily study reminder.</p>
+<div class="actions" style="margin:12px 0">
+<button class="primary" id="enableNotifications" type="button">Enable notifications</button>
+<span class="small" id="notificationStatus" aria-live="polite">Notifications not enabled</span>
+</div>
+<div class="formrow" style="align-items:end">
+<div style="flex:1;min-width:190px"><label for="studyTime">Daily study reminder time</label><input id="studyTime" type="time" value="19:00"></div>
+<button id="saveReminder" type="button">Save reminder</button>
+<button id="testNotification" type="button">Test notification</button>
+</div>
+<p class="notice" id="reminderStatus">Choose a time and save your reminder.</p>
+<p class="notice">In this starter version, the daily reminder runs only while the website/app is open. Alerts while the app is closed or sent to other visitors need a push-notification server, which is not connected yet.</p>
+</section>
+
 <section id="resources">
 <div class="toolbar">
 <div><h2 style="margin-bottom:3px">Saved resources</h2><span class="small">Choose a view to browse your links</span></div>
@@ -86,8 +110,8 @@ function resetForm(){$('linkForm').reset();$('editId').value='';$('saveBtn').tex
 $('linkForm').addEventListener('submit',e=>{
  e.preventDefault();const url=safeUrl($('url').value.trim());if(!url){alert('Please enter a valid http or https link.');return}
  const item={id:$('editId').value||String(Date.now())+'-'+Math.random().toString(16).slice(2),title:$('title').value.trim(),url,category:$('category').value.trim()||'Uncategorized',visibility:$('visibility').value,description:$('description').value.trim()};
- const index=links.findIndex(x=>x.id===item.id);if(index>=0)links[index]=item;else links.unshift(item);
- resetForm();persist();
+ const index=links.findIndex(x=>x.id===item.id);const isNew=index<0;if(index>=0)links[index]=item;else links.unshift(item);
+ resetForm();persist();if(isNew&&item.visibility==='public'&&typeof sendHubNotification==='function')sendHubNotification('New resource added',item.title+' was added to CliffCyber Hub.','new-resource-'+item.id);
 });
 $('cancelEdit').onclick=resetForm;
 function editLink(id){const x=links.find(v=>v.id===id);if(!x)return;$('editId').value=x.id;$('title').value=x.title;$('url').value=x.url;$('category').value=x.category;$('visibility').value=x.visibility;$('description').value=x.description||'';$('saveBtn').textContent='Update link';$('cancelEdit').classList.remove('hidden');$('manager').scrollIntoView({behavior:'smooth'})}
@@ -123,6 +147,26 @@ installBtn.addEventListener('click',async()=>{
  installPrompt=null;installBtn.hidden=true;
 });
 window.addEventListener('appinstalled',()=>{installBtn.hidden=true;installPrompt=null});
+
+// Register the service worker (required for reliable PWA installation on supported browsers).
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(err => console.error('Service worker registration failed:', err)); });
+}
+// Local notification permission and reminder controls.
+const REMINDER_KEY='cliffcyberhub.studyReminder.v1';
+let reminderConfig=null;
+try{reminderConfig=JSON.parse(localStorage.getItem(REMINDER_KEY)||'null')}catch(e){}
+function updateNotificationStatus(){const el=$('notificationStatus');if(!('Notification' in window)){el.textContent='Notifications are not supported in this browser';return}el.textContent=Notification.permission==='granted'?'Notifications enabled':Notification.permission==='denied'?'Notifications blocked in browser settings':'Notifications not enabled'}
+async function askNotificationPermission(){if(!('Notification' in window)){alert('Notifications are not supported in this browser. Try Chrome.');return false}const result=await Notification.requestPermission();updateNotificationStatus();return result==='granted'}
+async function sendHubNotification(title,body,tag){if(!('Notification' in window)||Notification.permission!=='granted')return;try{if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.ready;await reg.showNotification(title,{body,icon:'./icon-192.png',badge:'./icon-192.png',tag:tag||'cliffcyber-hub'})}else new Notification(title,{body})}catch(e){console.error(e)}}
+$('enableNotifications').addEventListener('click',async()=>{if(await askNotificationPermission())await sendHubNotification('CliffCyber Hub','Notifications are enabled on this device.','welcome')});
+$('testNotification').addEventListener('click',async()=>{if(Notification.permission!=='granted'&&!(await askNotificationPermission()))return;await sendHubNotification('CliffCyber Hub','Your test notification is working.','test')});
+$('saveReminder').addEventListener('click',()=>{const time=$('studyTime').value;if(!time){$('reminderStatus').textContent='Choose a time first.';return}reminderConfig={time,lastSent:'',enabled:true};localStorage.setItem(REMINDER_KEY,JSON.stringify(reminderConfig));$('reminderStatus').textContent='Daily reminder saved for '+time+'. Keep the app open for this starter version.'});
+if(reminderConfig&&reminderConfig.time){$('studyTime').value=reminderConfig.time;$('reminderStatus').textContent='Daily reminder set for '+reminderConfig.time+'. Keep the app open for this starter version.'}
+function checkStudyReminder(){if(!reminderConfig||!reminderConfig.enabled||!('Notification'in window)||Notification.permission!=='granted')return;const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),today=now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();if(hm===reminderConfig.time&&reminderConfig.lastSent!==today){reminderConfig.lastSent=today;localStorage.setItem(REMINDER_KEY,JSON.stringify(reminderConfig));sendHubNotification('Time to study!','Your CliffCyber Hub study reminder is here.','study-'+today)}}
+setInterval(checkStudyReminder,15000);
+updateNotificationStatus();
+
 render();
 </script>
 </body>
