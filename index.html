@@ -1,173 +1,28 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#09111f">
-<meta name="description" content="CliffCyber Hub — your personal space for cybersecurity links, learning resources and projects.">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>CliffCyber Hub</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09111f"><meta name="description" content="CliffCyber Hub — your personal space for cybersecurity links, learning resources and projects."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>CliffCyber Hub</title>
 <style>
-:root{color-scheme:dark;--bg:#09111f;--panel:#111d30;--line:#293a53;--muted:#aab8cc;--mint:#72e5d1;--white:#f5f8fc}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#183b50 0,transparent 38%),var(--bg);color:var(--white);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{width:min(100% - 32px,980px);margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
-.brand{display:flex;gap:11px;align-items:center;font-weight:850}.logo{width:42px;height:42px;border-radius:13px;background:var(--mint);color:#07141c;display:grid;place-items:center;font-weight:950}
-.small{font-size:.85rem;color:var(--muted)}main{padding:42px 0 60px}.hero{padding:28px 0 34px}.eyebrow{color:var(--mint);font-size:.75rem;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-h1{font-size:clamp(2.6rem,8vw,5rem);line-height:1;letter-spacing:-.06em;margin:12px 0}h2{font-size:1.15rem;margin:0 0 12px}.hero p{max-width:650px;color:var(--muted)}
-.actions,.toolbar,.formrow{display:flex;gap:10px;flex-wrap:wrap}.btn,button{border:1px solid var(--line);border-radius:11px;padding:11px 15px;background:#17253a;color:var(--white);font-weight:750;text-decoration:none;cursor:pointer}
-.primary{background:var(--mint);color:#07141c;border-color:var(--mint)}button:hover,.btn:hover{filter:brightness(1.08)}
-.panel{background:linear-gradient(145deg,#142239,#0e192a);border:1px solid var(--line);border-radius:17px;padding:20px;margin:16px 0}
-input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;background:#0a1423;color:var(--white);padding:12px;font:inherit}
-label{display:block;font-size:.87rem;color:var(--muted);margin:10px 0 6px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}
-.toolbar{align-items:center;justify-content:space-between;margin:22px 0 12px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab.active{background:var(--mint);color:#07141c;border-color:var(--mint)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0}.card a{color:var(--mint);font-weight:800;overflow-wrap:anywhere;text-decoration:none}.card p{color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}.meta{font-size:.75rem;color:var(--muted);margin:8px 0}.cardactions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.cardactions button{font-size:.8rem;padding:7px 10px}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 8px;font-size:.72rem;color:var(--muted)}
-.hidden{display:none!important}.notice{color:var(--muted);font-size:.88rem}.danger{border-color:#8e4651;color:#ffc4cc}.empty{border:1px dashed var(--line);padding:25px;border-radius:14px;color:var(--muted);text-align:center}
-footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:.82rem}
-@media(max-width:600px){header{align-items:flex-start}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.toolbar{align-items:flex-start;flex-direction:column}.hero{padding-top:22px}.actions .btn{width:100%;text-align:center}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header><div class="brand"><div class="logo">CC</div><span>CliffCyber Hub</span></div><span class="small">Your personal digital space</span></header>
-<main>
-<section class="hero">
-<div class="eyebrow">Learn · Build · Share</div>
-<h1>CliffCyber Hub</h1>
-<p>Your central space for useful websites, cybersecurity resources, technology learning and personal projects.</p>
-<div class="actions">
-<a class="btn primary" href="https://drive.google.com/drive/folders/179D_slEOLXWOTeFdmRrMkdV8C4DSLdYT?usp=sharing" target="_blank" rel="noopener">↗ Open my Google Drive</a>
-<a class="btn" href="#resources">Browse resources ↓</a>
-<button class="btn" id="installBtn" type="button" hidden>＋ Install CliffCyber Hub</button>
-</div>
-</section>
-
-<section class="panel" id="manager">
-<h2>Link manager</h2>
-<p class="notice">Add a resource, choose whether it is public or private, and save it to this browser.</p>
-<form id="linkForm">
-<input type="hidden" id="editId">
-<div class="formgrid">
-<div><label for="title">Link title</label><input id="title" required maxlength="80" placeholder="e.g. TryHackMe"></div>
-<div><label for="url">Website URL</label><input id="url" type="url" required placeholder="https://example.com"></div>
-<div><label for="category">Category</label><input id="category" maxlength="40" placeholder="Cybersecurity, Cloud, Programming..."></div>
-<div><label for="visibility">Visibility</label><select id="visibility"><option value="public">Public — show to visitors</option><option value="private">Private — keep in my private list</option></select></div>
-<div class="full"><label for="description">Description (optional)</label><textarea id="description" rows="2" maxlength="240" placeholder="What is this resource for?"></textarea></div>
-</div>
-<div class="actions" style="margin-top:14px"><button class="primary" type="submit" id="saveBtn">Save link</button><button type="button" id="cancelEdit" class="hidden">Cancel edit</button></div>
-</form>
-</section>
-
-
-<section class="panel" id="notifications">
-<h2>🔔 Notifications & study reminders</h2>
-<p class="notice">Enable notifications on this device, test them, and set a daily study reminder.</p>
-<div class="actions" style="margin:12px 0">
-<button class="primary" id="enableNotifications" type="button">Enable notifications</button>
-<span class="small" id="notificationStatus" aria-live="polite">Notifications not enabled</span>
-</div>
-<div class="formrow" style="align-items:end">
-<div style="flex:1;min-width:190px"><label for="studyTime">Daily study reminder time</label><input id="studyTime" type="time" value="19:00"></div>
-<button id="saveReminder" type="button">Save reminder</button>
-<button id="testNotification" type="button">Test notification</button>
-</div>
-<p class="notice" id="reminderStatus">Choose a time and save your reminder.</p>
-<p class="notice">In this starter version, the daily reminder runs only while the website/app is open. Alerts while the app is closed or sent to other visitors need a push-notification server, which is not connected yet.</p>
-</section>
-
-<section id="resources">
-<div class="toolbar">
-<div><h2 style="margin-bottom:3px">Saved resources</h2><span class="small">Choose a view to browse your links</span></div>
-<div class="tabs">
-<button class="tab active" data-view="public">Public</button>
-<button class="tab" data-view="private">Private</button>
-<button class="tab" data-view="all">All / Manage</button>
-</div>
-</div>
-<div class="toolbar">
-<input id="search" style="max-width:360px" placeholder="Search links or categories..." aria-label="Search links">
-<div class="actions"><button id="exportBtn">Export backup</button><label class="btn" style="margin:0;cursor:pointer">Import backup<input id="importFile" type="file" accept="application/json" class="hidden"></label></div>
-</div>
-<div id="cards" class="cards"></div>
-</section>
-</main>
-<footer>© <span id="year"></span> CliffCyber Hub · Google Drive folder shortcut included.</footer>
-</div>
+:root{color-scheme:dark;--bg:#09111f;--panel:#111d30;--line:#293a53;--muted:#aab8cc;--mint:#72e5d1;--white:#f5f8fc}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#183b50 0,transparent 38%),var(--bg);color:var(--white);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(100% - 32px,980px);margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:22px 0;border-bottom:1px solid var(--line)}.brand{display:flex;gap:11px;align-items:center;font-weight:850}.logo{width:42px;height:42px;border-radius:13px;background:var(--mint);color:#07141c;display:grid;place-items:center;font-weight:950}.small{font-size:.85rem;color:var(--muted)}main{padding:42px 0 60px}.hero{padding:28px 0 34px}.eyebrow{color:var(--mint);font-size:.75rem;font-weight:800;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(2.6rem,8vw,5rem);line-height:1;letter-spacing:-.06em;margin:12px 0}h2{font-size:1.15rem;margin:0 0 12px}.hero p{max-width:650px;color:var(--muted)}.actions,.toolbar,.formrow{display:flex;gap:10px;flex-wrap:wrap}.btn,button{border:1px solid var(--line);border-radius:11px;padding:11px 15px;background:#17253a;color:var(--white);font-weight:750;text-decoration:none;cursor:pointer}.primary{background:var(--mint);color:#07141c;border-color:var(--mint)}button:hover,.btn:hover{filter:brightness(1.08)}.panel{background:linear-gradient(145deg,#142239,#0e192a);border:1px solid var(--line);border-radius:17px;padding:20px;margin:16px 0}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;background:#0a1423;color:var(--white);padding:12px;font:inherit}label{display:block;font-size:.87rem;color:var(--muted);margin:10px 0 6px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.toolbar{align-items:center;justify-content:space-between;margin:22px 0 12px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab.active{background:var(--mint);color:#07141c;border-color:var(--mint)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0}.card a{color:var(--mint);font-weight:800;overflow-wrap:anywhere;text-decoration:none}.card p{color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}.meta{font-size:.75rem;color:var(--muted);margin:8px 0}.cardactions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.cardactions button{font-size:.8rem;padding:7px 10px}.hidden{display:none!important}.notice{color:var(--muted);font-size:.88rem}.danger{border-color:#8e4651;color:#ffc4cc}.empty{border:1px dashed var(--line);padding:25px;border-radius:14px;color:var(--muted);text-align:center}footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:.82rem}.theme-control{display:flex;align-items:center;gap:8px;margin:0;color:var(--muted);font-size:.85rem}.theme-control select{width:auto;min-width:105px;padding:8px 10px}
+body[data-theme="light"]{--bg:#f3f6fb;--panel:#fff;--line:#d5deea;--muted:#526176;--mint:#087f72;--white:#172337;color:var(--white);background:radial-gradient(ellipse at 80% 0%,#dcecff 0,transparent 38%),var(--bg)}body[data-theme="light"] .panel,body[data-theme="light"] .card{background:#fff}body[data-theme="light"] .btn,body[data-theme="light"] button{background:#edf2f8;color:#172337}body[data-theme="light"] .primary,body[data-theme="light"] .tab.active{background:var(--mint);color:#fff;border-color:var(--mint)}body[data-theme="light"] input,body[data-theme="light"] textarea,body[data-theme="light"] select{background:#fff;color:#172337}
+body[data-theme="blue"]{--bg:#061a35;--panel:#0c2b50;--line:#24517c;--muted:#b4cce5;--mint:#58c7ff;--white:#f3f9ff;background:radial-gradient(ellipse at 80% 0%,#174c80 0,transparent 40%),var(--bg)}body[data-theme="blue"] .panel,body[data-theme="blue"] .card{background:#0c2b50}body[data-theme="blue"] input,body[data-theme="blue"] textarea,body[data-theme="blue"] select{background:#071f3b;color:var(--white)}
+body[data-theme="purple"]{--bg:#180d2b;--panel:#291741;--line:#553775;--muted:#d0bce5;--mint:#d5a6ff;--white:#fbf6ff;background:radial-gradient(ellipse at 80% 0%,#583477 0,transparent 40%),var(--bg)}body[data-theme="purple"] .panel,body[data-theme="purple"] .card{background:#291741}body[data-theme="purple"] input,body[data-theme="purple"] textarea,body[data-theme="purple"] select{background:#1d1030;color:var(--white)}
+body[data-theme="green"]{--bg:#071d17;--panel:#103126;--line:#285b47;--muted:#b3d5c5;--mint:#78e0a9;--white:#f2fff7;background:radial-gradient(ellipse at 80% 0%,#1c6044 0,transparent 40%),var(--bg)}body[data-theme="green"] .panel,body[data-theme="green"] .card{background:#103126}body[data-theme="green"] input,body[data-theme="green"] textarea,body[data-theme="green"] select{background:#09251b;color:var(--white)}
+@media(max-width:600px){header{align-items:flex-start;flex-wrap:wrap}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.toolbar{align-items:flex-start;flex-direction:column}.hero{padding-top:22px}.actions .btn{width:100%;text-align:center}.theme-control{align-items:flex-start;flex-direction:column;gap:4px}}
+</style></head><body><div class="wrap">
+<header><div class="brand"><div class="logo">CC</div><span>CliffCyber Hub</span></div><label class="theme-control" for="themeSelect">Theme <select id="themeSelect" aria-label="Choose website theme"><option value="dark">Dark</option><option value="light">Light</option><option value="blue">Blue</option><option value="purple">Purple</option><option value="green">Green</option></select></label></header>
+<main><section class="hero"><div class="eyebrow">Learn · Build · Share</div><h1>CliffCyber Hub</h1><p>Your central space for useful websites, cybersecurity resources, technology learning and personal projects.</p><div class="actions"><a class="btn primary" href="https://drive.google.com/drive/folders/179D_slEOLXWOTeFdmRrMkdV8C4DSLdYT?usp=sharing" target="_blank" rel="noopener">↗ Open my Google Drive</a><a class="btn" href="#resources">Browse resources ↓</a><button class="btn" id="installBtn" type="button" hidden>＋ Install CliffCyber Hub</button></div></section>
+<section class="panel" id="manager"><h2>Link manager</h2><p class="notice">Add a resource, choose whether it is public or private, and save it to this browser.</p><form id="linkForm"><input type="hidden" id="editId"><div class="formgrid"><div><label for="title">Link title</label><input id="title" required maxlength="80" placeholder="e.g. TryHackMe"></div><div><label for="url">Website URL</label><input id="url" type="url" required placeholder="https://example.com"></div><div><label for="category">Category</label><input id="category" maxlength="40" placeholder="Cybersecurity, Cloud, Programming..."></div><div><label for="visibility">Visibility</label><select id="visibility"><option value="public">Public — show to visitors</option><option value="private">Private — keep in my private list</option></select></div><div class="full"><label for="description">Description (optional)</label><textarea id="description" rows="2" maxlength="240" placeholder="What is this resource for?"></textarea></div></div><div class="actions" style="margin-top:14px"><button class="primary" type="submit" id="saveBtn">Save link</button><button type="button" id="cancelEdit" class="hidden">Cancel edit</button></div></form></section>
+<section class="panel" id="notifications"><h2>🔔 Notifications & study reminders</h2><p class="notice">Enable notifications on this device, test them, and set a daily study reminder.</p><div class="actions" style="margin:12px 0"><button class="primary" id="enableNotifications" type="button">Enable notifications</button><span class="small" id="notificationStatus" aria-live="polite">Notifications not enabled</span></div><div class="formrow" style="align-items:end"><div style="flex:1;min-width:190px"><label for="studyTime">Daily study reminder time</label><input id="studyTime" type="time" value="19:00"></div><button id="saveReminder" type="button">Save reminder</button><button id="testNotification" type="button">Test notification</button></div><p class="notice" id="reminderStatus">Choose a time and save your reminder.</p><p class="notice">In this starter version, the daily reminder runs only while the website/app is open. Alerts while the app is closed or sent to other visitors need a push-notification server, which is not connected yet.</p></section>
+<section id="resources"><div class="toolbar"><div><h2 style="margin-bottom:3px">Saved resources</h2><span class="small">Choose a view to browse your links</span></div><div class="tabs"><button class="tab active" data-view="public">Public</button><button class="tab" data-view="private">Private</button><button class="tab" data-view="all">All / Manage</button></div></div><div class="toolbar"><input id="search" style="max-width:360px" placeholder="Search links or categories..." aria-label="Search links"><div class="actions"><button id="exportBtn">Export backup</button><label class="btn" style="margin:0;cursor:pointer">Import backup<input id="importFile" type="file" accept="application/json" class="hidden"></label></div></div><div id="cards" class="cards"></div></section></main><footer>© <span id="year"></span> CliffCyber Hub · Google Drive folder shortcut included.</footer></div>
 <script>
-const DRIVE='https://drive.google.com/drive/folders/179D_slEOLXWOTeFdmRrMkdV8C4DSLdYT?usp=sharing';
-const KEY='cliffcyberhub.links.v1';
-let links=[];let view='public';
-try{links=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(links))links=[]}catch(e){links=[]}
-const $=id=>document.getElementById(id);
-$('year').textContent=new Date().getFullYear();
-function persist(){localStorage.setItem(KEY,JSON.stringify(links));render()}
-function safeUrl(value){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:null}catch(e){return null}}
-function resetForm(){$('linkForm').reset();$('editId').value='';$('saveBtn').textContent='Save link';$('cancelEdit').classList.add('hidden')}
-$('linkForm').addEventListener('submit',e=>{
- e.preventDefault();const url=safeUrl($('url').value.trim());if(!url){alert('Please enter a valid http or https link.');return}
- const item={id:$('editId').value||String(Date.now())+'-'+Math.random().toString(16).slice(2),title:$('title').value.trim(),url,category:$('category').value.trim()||'Uncategorized',visibility:$('visibility').value,description:$('description').value.trim()};
- const index=links.findIndex(x=>x.id===item.id);const isNew=index<0;if(index>=0)links[index]=item;else links.unshift(item);
- resetForm();persist();if(isNew&&item.visibility==='public'&&typeof sendHubNotification==='function')sendHubNotification('New resource added',item.title+' was added to CliffCyber Hub.','new-resource-'+item.id);
-});
-$('cancelEdit').onclick=resetForm;
-function editLink(id){const x=links.find(v=>v.id===id);if(!x)return;$('editId').value=x.id;$('title').value=x.title;$('url').value=x.url;$('category').value=x.category;$('visibility').value=x.visibility;$('description').value=x.description||'';$('saveBtn').textContent='Update link';$('cancelEdit').classList.remove('hidden');$('manager').scrollIntoView({behavior:'smooth'})}
-function deleteLink(id){if(confirm('Delete this saved link?')){links=links.filter(x=>x.id!==id);persist()}}
-function toggleVisibility(id){const x=links.find(v=>v.id===id);if(x){x.visibility=x.visibility==='public'?'private':'public';persist()}}
-function render(){
- const q=$('search').value.toLowerCase();const list=links.filter(x=>(view==='all'||x.visibility===view)&&[x.title,x.url,x.category,x.description].join(' ').toLowerCase().includes(q));
- $('cards').innerHTML='';
- if(!list.length){$('cards').innerHTML='<div class="empty">No links here yet. Add a link above to get started.</div>';return}
- list.forEach(x=>{
-  const card=document.createElement('article');card.className='card';
-  const title=document.createElement('a');title.href=x.url;title.target='_blank';title.rel='noopener noreferrer';title.textContent=x.title;
-  const meta=document.createElement('div');meta.className='meta';meta.textContent=x.category+' · '+(x.visibility==='public'?'Public':'Private');
-  const desc=document.createElement('p');desc.textContent=x.description||x.url;
-  const actions=document.createElement('div');actions.className='cardactions';
-  const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>editLink(x.id);
-  const toggle=document.createElement('button');toggle.textContent=x.visibility==='public'?'Make private':'Publish';toggle.onclick=()=>toggleVisibility(x.id);
-  const del=document.createElement('button');del.textContent='Delete';del.className='danger';del.onclick=()=>deleteLink(x.id);
-  actions.append(edit,toggle,del);card.append(title,meta,desc,actions);$('cards').append(card);
- });
-}
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));render()}));
-$('search').addEventListener('input',render);
-$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(links,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cliffcyber-hub-links.json';a.click();URL.revokeObjectURL(a.href)};
-$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data)||!data.every(x=>x.title&&safeUrl(x.url)&&['public','private'].includes(x.visibility)))throw Error();links=data.map(x=>({...x,id:x.id||String(Date.now()+Math.random())}));persist();alert('Backup imported.')}catch(err){alert('That backup file is not valid.')}e.target.value=''};
-let installPrompt=null;
-const installBtn=$('installBtn');
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.hidden=false});
-installBtn.addEventListener('click',async()=>{
- if(!installPrompt){alert('To install: open this site in Chrome, tap ⋮, then choose “Install app” or “Add to Home screen”.');return}
- installPrompt.prompt();
- await installPrompt.userChoice;
- installPrompt=null;installBtn.hidden=true;
-});
-window.addEventListener('appinstalled',()=>{installBtn.hidden=true;installPrompt=null});
-
-// Register the service worker (required for reliable PWA installation on supported browsers).
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(err => console.error('Service worker registration failed:', err)); });
-}
-// Local notification permission and reminder controls.
-const REMINDER_KEY='cliffcyberhub.studyReminder.v1';
-let reminderConfig=null;
-try{reminderConfig=JSON.parse(localStorage.getItem(REMINDER_KEY)||'null')}catch(e){}
-function updateNotificationStatus(){const el=$('notificationStatus');if(!('Notification' in window)){el.textContent='Notifications are not supported in this browser';return}el.textContent=Notification.permission==='granted'?'Notifications enabled':Notification.permission==='denied'?'Notifications blocked in browser settings':'Notifications not enabled'}
-async function askNotificationPermission(){if(!('Notification' in window)){alert('Notifications are not supported in this browser. Try Chrome.');return false}const result=await Notification.requestPermission();updateNotificationStatus();return result==='granted'}
-async function sendHubNotification(title,body,tag){if(!('Notification' in window)||Notification.permission!=='granted')return;try{if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.ready;await reg.showNotification(title,{body,icon:'./icon-192.png',badge:'./icon-192.png',tag:tag||'cliffcyber-hub'})}else new Notification(title,{body})}catch(e){console.error(e)}}
-$('enableNotifications').addEventListener('click',async()=>{if(await askNotificationPermission())await sendHubNotification('CliffCyber Hub','Notifications are enabled on this device.','welcome')});
-$('testNotification').addEventListener('click',async()=>{if(Notification.permission!=='granted'&&!(await askNotificationPermission()))return;await sendHubNotification('CliffCyber Hub','Your test notification is working.','test')});
-$('saveReminder').addEventListener('click',()=>{const time=$('studyTime').value;if(!time){$('reminderStatus').textContent='Choose a time first.';return}reminderConfig={time,lastSent:'',enabled:true};localStorage.setItem(REMINDER_KEY,JSON.stringify(reminderConfig));$('reminderStatus').textContent='Daily reminder saved for '+time+'. Keep the app open for this starter version.'});
-if(reminderConfig&&reminderConfig.time){$('studyTime').value=reminderConfig.time;$('reminderStatus').textContent='Daily reminder set for '+reminderConfig.time+'. Keep the app open for this starter version.'}
-function checkStudyReminder(){if(!reminderConfig||!reminderConfig.enabled||!('Notification'in window)||Notification.permission!=='granted')return;const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),today=now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();if(hm===reminderConfig.time&&reminderConfig.lastSent!==today){reminderConfig.lastSent=today;localStorage.setItem(REMINDER_KEY,JSON.stringify(reminderConfig));sendHubNotification('Time to study!','Your CliffCyber Hub study reminder is here.','study-'+today)}}
-setInterval(checkStudyReminder,15000);
-updateNotificationStatus();
-
-render();
-</script>
-</body>
-</html>
+const KEY='cliffcyberhub.links.v1',REMINDER_KEY='cliffcyberhub.studyReminder.v1',THEME_KEY='cliffcyberhub.theme.v1';let links=[],view='public',reminderConfig=null;try{links=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(links))links=[]}catch(e){links=[]}try{reminderConfig=JSON.parse(localStorage.getItem(REMINDER_KEY)||'null')}catch(e){}const $=id=>document.getElementById(id);$('year').textContent=new Date().getFullYear();
+function applyTheme(theme){const allowed=['dark','light','blue','purple','green'],chosen=allowed.includes(theme)?theme:'dark';document.body.dataset.theme=chosen;$('themeSelect').value=chosen;localStorage.setItem(THEME_KEY,chosen);const meta=document.querySelector('meta[name="theme-color"]');if(meta){const colours={dark:'#09111f',light:'#f3f6fb',blue:'#061a35',purple:'#180d2b',green:'#071d17'};meta.setAttribute('content',colours[chosen])}}applyTheme(localStorage.getItem(THEME_KEY)||'dark');$('themeSelect').addEventListener('change',()=>applyTheme($('themeSelect').value));
+function persist(){localStorage.setItem(KEY,JSON.stringify(links));render()}function safeUrl(value){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:null}catch(e){return null}}function resetForm(){$('linkForm').reset();$('editId').value='';$('saveBtn').textContent='Save link';$('cancelEdit').classList.add('hidden')}
+$('linkForm').addEventListener('submit',e=>{e.preventDefault();const url=safeUrl($('url').value.trim());if(!url){alert('Please enter a valid http or https link.');return}const item={id:$('editId').value||String(Date.now())+'-'+Math.random().toString(16).slice(2),title:$('title').value.trim(),url,category:$('category').value.trim()||'Uncategorized',visibility:$('visibility').value,description:$('description').value.trim()};const index=links.findIndex(x=>x.id===item.id),isNew=index<0;if(index>=0)links[index]=item;else links.unshift(item);resetForm();persist();if(isNew&&item.visibility==='public')sendHubNotification('New resource added',item.title+' was added to CliffCyber Hub.','new-resource-'+item.id)});$('cancelEdit').onclick=resetForm;
+function editLink(id){const x=links.find(v=>v.id===id);if(!x)return;$('editId').value=x.id;$('title').value=x.title;$('url').value=x.url;$('category').value=x.category;$('visibility').value=x.visibility;$('description').value=x.description||'';$('saveBtn').textContent='Update link';$('cancelEdit').classList.remove('hidden');$('manager').scrollIntoView({behavior:'smooth'})}function deleteLink(id){if(confirm('Delete this saved link?')){links=links.filter(x=>x.id!==id);persist()}}function toggleVisibility(id){const x=links.find(v=>v.id===id);if(x){x.visibility=x.visibility==='public'?'private':'public';persist()}}
+function render(){const q=$('search').value.toLowerCase(),list=links.filter(x=>(view==='all'||x.visibility===view)&&[x.title,x.url,x.category,x.description].join(' ').toLowerCase().includes(q));$('cards').innerHTML='';if(!list.length){$('cards').innerHTML='<div class="empty">No links here yet. Add a link above to get started.</div>';return}list.forEach(x=>{const card=document.createElement('article');card.className='card';const title=document.createElement('a');title.href=x.url;title.target='_blank';title.rel='noopener noreferrer';title.textContent=x.title;const meta=document.createElement('div');meta.className='meta';meta.textContent=x.category+' · '+(x.visibility==='public'?'Public':'Private');const desc=document.createElement('p');desc.textContent=x.description||x.url;const actions=document.createElement('div');actions.className='cardactions';const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>editLink(x.id);const toggle=document.createElement('button');toggle.textContent=x.visibility==='public'?'Make private':'Publish';toggle.onclick=()=>toggleVisibility(x.id);const del=document.createElement('button');del.textContent='Delete';del.className='danger';del.onclick=()=>deleteLink(x.id);actions.append(edit,toggle,del);card.append(title,meta,desc,actions);$('cards').append(card)})}document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));render()}));$('search').addEventListener('input',render);
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(links,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cliffcyber-hub-links.json';a.click();URL.revokeObjectURL(a.href)};$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data)||!data.every(x=>x.title&&safeUrl(x.url)&&['public','private'].includes(x.visibility)))throw Error();links=data.map(x=>({...x,id:x.id||String(Date.now()+Math.random())}));persist();alert('Backup imported.')}catch(err){alert('That backup file is not valid.')}e.target.value=''};
+let installPrompt=null;const installBtn=$('installBtn');window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installBtn.hidden=false});installBtn.addEventListener('click',async()=>{if(!installPrompt){alert('To install: open this site in Chrome, tap ⋮, then choose “Install app” or “Add to Home screen”.');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installBtn.hidden=true});window.addEventListener('appinstalled',()=>{installBtn.hidden=true;installPrompt=null});if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.error('Service worker registration failed:',err)));
+function updateNotificationStatus(){const el=$('notificationStatus');if(!('Notification'in window)){el.textContent='Notifications are not supported in this browser';return}el.textContent=Notification.permission==='granted'?'Notifications enabled':Notification.permission==='denied'?'Notifications blocked in browser settings':'Notifications not enabled'}async function askNotificationPermission(){if(!('Notification'in window)){alert('Notifications are not supported in this browser. Try Chrome.');return false}const result=await Notification.requestPermission();updateNotificationStatus();return result==='granted'}async function sendHubNotification(title,body,tag){if(!('Notification'in window)||Notification.permission!=='granted')return;try{if('serviceWorker'in navigator){const reg=await navigator.serviceWorker.ready;await reg.showNotification(title,{body,icon:'./icon-192.png',badge:'./icon-192.png',tag:tag||'cliffcyber-hub'})}else new Notification(title,{body})}catch(e){console.error(e)}}$('enableNotifications').addEventListener('click',async()=>{if(await askNotificationPermission())await sendHubNotification('CliffCyber Hub','Notifications are enabled on this device.','welcome')});$('testNotification').addEventListener('click',async()=>{if(Notification.permission!=='granted'&&!(await askNotificationPermission()))return;await sendHubNotification('CliffCyber Hub','Your test notification is working.','test')});$('saveReminder').addEventListener('click',()=>{const time=$('studyTime').value;if(!time){$('reminderStatus').textContent='Choose a time first.';return}reminderConfig={time,lastSent:'',enabled:true};localStorage.setItem(REMINDER_KEY,JSON.stringify(reminderConfig));$('reminderStatus').textContent='Daily reminder saved for '+time+'. Keep the app open for this starter version.'});if(reminderConfig&&reminderConfig.time){$('studyTime').value=reminderConfig.time;$('reminderStatus').textContent='Daily reminder set for '+reminderConfig.time+'. Keep the app open for this starter version.'}function checkStudyReminder(){if(!reminderConfig||!reminderConfig.enabled||!('Notification'in window)||Notification.permission!=='granted')return;const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0'),today=now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();if(hm===reminderConfig.time&&reminderConfig.lastSent!==today){reminderConfig.lastSent=today;localStorage.setItem(REMINDER_KEY,JSON.stringify(reminderConfig));sendHubNotification('Time to study!','Your CliffCyber Hub study reminder is here.','study-'+today)}}setInterval(checkStudyReminder,15000);updateNotificationStatus();render();
+</script></body></html>
